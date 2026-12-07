@@ -305,13 +305,14 @@
   <header>
     <div class="brand">
       <h1>DoeMapShare <span class="badge">2D Blueprint Preview</span></h1>
-      <p>Единый каталог сохранённых карт Dungeons of Eternity — предпросмотр схем комнат и копирование кодов <code>DOE1-...</code></p>
+      <p id="brandSubtitle">Единый каталог сохранённых карт Dungeons of Eternity — предпросмотр схем комнат и копирование кодов <code>DOE1-...</code></p>
     </div>
     <div class="top-actions">
-      <a href="https://github.com/MKDimon/doe-maps/releases/latest/download/DoeMapShare.dll" style="text-decoration:none;"><button class="primary">⬇ Скачать мод (DLL)</button></a>
-      <a href="https://github.com/MKDimon/doe-maps/issues/new?template=submit-map.yml" target="_blank" style="text-decoration:none;"><button class="accent-green">+ Добавить карту</button></a>
+      <a href="https://github.com/MKDimon/doe-maps/releases/latest/download/DoeMapShare.dll" style="text-decoration:none;"><button class="primary" id="btnDownloadMod">⬇ Скачать мод (DLL)</button></a>
+      <a href="https://github.com/MKDimon/doe-maps/issues/new?template=submit-map.yml" target="_blank" style="text-decoration:none;"><button class="accent-green" id="btnSubmitMap">+ Добавить карту</button></a>
       <button id="btnGenTest">Тест схемы</button>
       <button id="btnOpenImport">Импорт JSON / DOE1</button>
+      <button id="btnLang" title="Switch language">EN</button>
     </div>
   </header>
 
@@ -358,7 +359,7 @@
         <option value="rooms">По числу комнат</option>
       </select>
       <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;">
-        <input type="checkbox" id="bossOnly" /> Только с боссом
+        <input type="checkbox" id="bossOnly" /> <span id="lblBossOnly">Только с боссом</span>
       </label>
     </div>
 
@@ -392,11 +393,11 @@
       <div class="modal-body">
         <div class="modal-svg-wrap" id="modalSvgWrap"></div>
         <div class="modal-side">
-          <div style="font-weight:700;color:var(--accent);">Инспектор комнаты</div>
+          <div id="lblInspectorTitle" style="font-weight:700;color:var(--accent);">Инспектор комнаты</div>
           <div class="room-hover-card" id="roomHoverInfo">
             Наведите курсор на любую комнату на схеме слева, чтобы увидеть глубину, высоту (Y) и игровые фичи.
           </div>
-          <div style="font-weight:700;color:var(--muted);margin-top:4px;">Код для мода (PASTE CODE / F9)</div>
+          <div id="lblCodeTitle" style="font-weight:700;color:var(--muted);margin-top:4px;">Код для мода (PASTE / F9)</div>
           <div class="code-box" id="modalCodeBox"></div>
         </div>
       </div>
@@ -18235,6 +18236,115 @@
 
     let allMaps = [];
     let currentModalMap = null;
+    let lang = localStorage.getItem("doe_lang") || "en";
+
+    const I18N = {
+      ru: {
+        subtitle: 'Единый каталог сохранённых карт Dungeons of Eternity — предпросмотр схем комнат и копирование кодов <code>DOE1-...</code>',
+        download: '⬇ Скачать мод (DLL)',
+        submit: '+ Добавить карту',
+        genTest: 'Тест схемы',
+        importBtn: 'Импорт JSON / DOE1',
+        search: 'Поиск по названию, тегам, автору, сиду...',
+        allRealms: 'Все биомы (Realm)',
+        allModes: 'Все режимы',
+        allTags: 'Все теги',
+        sortNewest: 'Сначала новые',
+        sortXp: 'По XP бонусу',
+        sortChests: 'По сундукам',
+        sortRooms: 'По числу комнат',
+        bossOnly: 'Только с боссом',
+        openSchema: 'Открыть схему',
+        author: 'Автор',
+        roomsUnit: 'комн.',
+        chests: 'Сундуков',
+        keysOk: 'Ключи: хватает ✓',
+        keysShort: 'Ключей не хватает ✗',
+        keys: 'Ключей',
+        secrets: 'Секреток',
+        copyCode: 'Копировать DOE1',
+        inspector: 'Инспектор',
+        close: 'Закрыть',
+        inspectorTitle: 'Инспектор комнаты',
+        hoverHint: 'Наведите курсор на любую комнату на схеме слева, чтобы увидеть глубину, высоту (Y) и игровые фичи.',
+        codeTitle: 'Код для мода (PASTE / F9)',
+        noMaps: 'Карты по фильтрам не найдены.',
+        copied: 'Код DOE1 скопирован!',
+        room: 'Комната',
+        depth: 'Глубина (depth)',
+        mainPath: 'Главный путь',
+        yes: 'Да',
+        sideBranch: 'Боковая ветка',
+        elev: 'Высота (Y)',
+        feats: 'Фичи'
+      },
+      en: {
+        subtitle: 'Community Dungeons of Eternity saved map catalog — 2D room blueprints and one-click <code>DOE1-...</code> codes',
+        download: '⬇ Download Mod (DLL)',
+        submit: '+ Submit Map',
+        genTest: 'Test Blueprint',
+        importBtn: 'Import JSON / DOE1',
+        search: 'Search by title, tags, author, seed...',
+        allRealms: 'All Realms',
+        allModes: 'All Modes',
+        allTags: 'All Tags',
+        sortNewest: 'Newest first',
+        sortXp: 'Highest XP bonus',
+        sortChests: 'Most chests',
+        sortRooms: 'Most rooms',
+        bossOnly: 'Boss only',
+        openSchema: 'Open Blueprint',
+        author: 'Author',
+        roomsUnit: 'rooms',
+        chests: 'Chests',
+        keysOk: 'Keys: enough ✓',
+        keysShort: 'Not enough keys ✗',
+        keys: 'Keys',
+        secrets: 'Secrets',
+        copyCode: 'Copy DOE1',
+        inspector: 'Inspect',
+        close: 'Close',
+        inspectorTitle: 'Room Inspector',
+        hoverHint: 'Hover over any room on the left blueprint to view depth, elevation (Y), and dungeon features.',
+        codeTitle: 'Mod Share Code (PASTE / F9)',
+        noMaps: 'No maps match current filters.',
+        copied: 'DOE1 code copied!',
+        room: 'Room',
+        depth: 'Depth',
+        mainPath: 'Main Path',
+        yes: 'Yes',
+        sideBranch: 'Side branch',
+        elev: 'Elevation (Y)',
+        feats: 'Features'
+      }
+    };
+
+    const t = (k) => (I18N[lang] || I18N.en)[k] || k;
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.getElementById("btnLang").textContent = lang === "ru" ? "EN" : "RU";
+      document.getElementById("brandSubtitle").innerHTML = t("subtitle");
+      document.getElementById("btnDownloadMod").textContent = t("download");
+      document.getElementById("btnSubmitMap").textContent = t("submit");
+      document.getElementById("btnGenTest").textContent = t("genTest");
+      document.getElementById("btnOpenImport").textContent = t("importBtn");
+      document.getElementById("searchInput").placeholder = t("search");
+      document.getElementById("realmFilter").options[0].textContent = t("allRealms");
+      document.getElementById("modeFilter").options[0].textContent = t("allModes");
+      document.getElementById("tagFilter").options[0].textContent = t("allTags");
+      const sb = document.getElementById("sortBy");
+      sb.options[0].textContent = t("sortNewest");
+      sb.options[1].textContent = t("sortXp");
+      sb.options[2].textContent = t("sortChests");
+      sb.options[3].textContent = t("sortRooms");
+      document.getElementById("lblBossOnly").textContent = t("bossOnly");
+      document.getElementById("modalCopyCode").textContent = t("copyCode");
+      document.getElementById("modalClose").textContent = t("close");
+      document.getElementById("lblInspectorTitle").textContent = t("inspectorTitle");
+      document.getElementById("lblCodeTitle").textContent = t("codeTitle");
+      renderGrid();
+    }
 
     function encodeDoeCode(map) {
       const payload = { v: 1, r: map.realm, gm: map.gameMode, s: map.seed };
@@ -18466,7 +18576,7 @@
       wrap.innerHTML = renderBlueprintSvg(map.layout, true);
 
       const hoverCard = document.getElementById("roomHoverInfo");
-      hoverCard.innerHTML = "Наведите курсор на любую комнату на схеме слева, чтобы увидеть глубину, высоту (Y) и игровые фичи.";
+      hoverCard.innerHTML = t("hoverHint");
 
       wrap.querySelectorAll(".room-node").forEach(node => {
         node.addEventListener("mouseenter", () => {
@@ -18475,11 +18585,11 @@
           if (!r) return;
           const feats = (r.f && r.f.length) ? r.f.join(", ") : "—";
           hoverCard.innerHTML = `
-            <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Комната #${r.i} (${r.role.toUpperCase()})</div>
-            <div>Глубина (depth): <b>${r.d}</b></div>
-            <div>Главный путь: <b>${r.main ? "Да" : "Боковая ветка"}</b></div>
-            <div>Высота (Y): <b>${r.y} м</b></div>
-            <div style="margin-top:6px;color:var(--accent);">Фичи: ${feats}</div>
+            <div style="font-weight:700;font-size:14px;margin-bottom:6px;">${t("room")} #${r.i} (${r.role.toUpperCase()})</div>
+            <div>${t("depth")}: <b>${r.d}</b></div>
+            <div>${t("mainPath")}: <b>${r.main ? t("yes") : t("sideBranch")}</b></div>
+            <div>${t("elev")}: <b>${r.y} m</b></div>
+            <div style="margin-top:6px;color:var(--accent);">${t("feats")}: ${feats}</div>
           `;
         });
       });
@@ -18515,7 +18625,7 @@
       grid.innerHTML = "";
 
       if (!list.length) {
-        grid.innerHTML = `<div style="color:var(--muted);padding:30px;">Карты по фильтрам не найдены.</div>`;
+        grid.innerHTML = `<div style="color:var(--muted);padding:30px;">${t("noMaps")}</div>`;
         return;
       }
 
@@ -18524,38 +18634,38 @@
         card.className = "card";
         const L = m.layout;
         const roomCount = m.rooms || L?.rooms?.length || "?";
-        const mainStr = L ? `${L.mainPathCount}/${roomCount} комн.` : `${roomCount} комн.`;
+        const mainStr = L ? `${L.mainPathCount}/${roomCount} ${t("roomsUnit")}` : `${roomCount} ${t("roomsUnit")}`;
 
         card.innerHTML = `
           <div class="blueprint-box">
             ${renderBlueprintSvg(L, false)}
             <span class="blueprint-badge">${m.realm} • ${m.gameMode}</span>
-            <span class="blueprint-expand">Открыть схему</span>
+            <span class="blueprint-expand">${t("openSchema")}</span>
           </div>
           <div class="card-body">
             <h3 class="card-title">${m.title}</h3>
             <div class="card-meta">
               <span>Seed: <b>${m.seed}</b></span>
-              <span>Автор: ${m.author}</span>
+              <span>${t("author")}: ${m.author}</span>
               <span>${m.createdAt || ""}</span>
             </div>
             <p class="card-desc">${m.description || ""}</p>
             <div class="stats">
               <span class="pill">${mainStr}</span>
-              ${m.chests != null ? `<span class="pill gold">Сундуков: ${m.chests}</span>` : ""}
+              ${m.chests != null ? `<span class="pill gold">${t("chests")}: ${m.chests}</span>` : ""}
               ${m.chestsT3 != null ? `<span class="pill" style="color:#f59e0b;border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.12);">T3: ${m.chestsT3}</span>` : ""}
-              ${m.enoughKeys === true ? `<span class="pill" style="color:#34d399;border-color:rgba(52,211,153,0.45);background:rgba(52,211,153,0.1);">Ключи: хватает ✓</span>` : ""}
-              ${m.enoughKeys === false ? `<span class="pill boss">Ключей не хватает ✗</span>` : ""}
-              ${(m.keys ?? L?.keyCount) ? `<span class="pill">Ключей: ${m.keys ?? L.keyCount}</span>` : ""}
+              ${m.enoughKeys === true ? `<span class="pill" style="color:#34d399;border-color:rgba(52,211,153,0.45);background:rgba(52,211,153,0.1);">${t("keysOk")}</span>` : ""}
+              ${m.enoughKeys === false ? `<span class="pill boss">${t("keysShort")}</span>` : ""}
+              ${(m.keys ?? L?.keyCount) ? `<span class="pill">${t("keys")}: ${m.keys ?? L.keyCount}</span>` : ""}
               ${L?.xpBonus ? `<span class="pill xp">+${L.xpBonus} XP</span>` : ""}
               ${L?.goldBonus ? `<span class="pill gold">+${L.goldBonus} Gold</span>` : ""}
               ${L?.hasBoss ? `<span class="pill boss">BOSS</span>` : ""}
-              ${L?.secretCount ? `<span class="pill secret">Секреток: ${L.secretCount}</span>` : ""}
-              ${(m.tags || []).map(t => `<span class="pill tag-pill" data-tag="${t}" style="cursor:pointer;color:#38bdf8;border-color:rgba(56,189,248,0.35);">#${t}</span>`).join("")}
+              ${L?.secretCount ? `<span class="pill secret">${t("secrets")}: ${L.secretCount}</span>` : ""}
+              ${(m.tags || []).map(tg => `<span class="pill tag-pill" data-tag="${tg}" style="cursor:pointer;color:#38bdf8;border-color:rgba(56,189,248,0.35);">#${tg}</span>`).join("")}
             </div>
             <div class="card-actions">
-              <button class="primary btn-copy">Копировать DOE1</button>
-              <button class="btn-inspect">Инспектор</button>
+              <button class="primary btn-copy">${t("copyCode")}</button>
+              <button class="btn-inspect">${t("inspector")}</button>
             </div>
           </div>
         `;
@@ -18636,7 +18746,13 @@
       }
     });
 
-    loadCatalog();
+    document.getElementById("btnLang").addEventListener("click", () => {
+      lang = lang === "ru" ? "en" : "ru";
+      localStorage.setItem("doe_lang", lang);
+      applyLang();
+    });
+
+    loadCatalog().then(() => applyLang());
   </script>
 </body>
 </html>
