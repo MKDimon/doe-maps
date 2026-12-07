@@ -338,6 +338,7 @@
         <option value="ALL">Все теги</option>
         <option value="fast">#fast</option>
         <option value="boss">#boss</option>
+        <option value="t3-chests">#t3-chests</option>
         <option value="chests">#chests</option>
         <option value="farm">#farm</option>
         <option value="secret">#secret</option>
@@ -18539,12 +18540,15 @@
             <p class="card-desc">${m.description || ""}</p>
             <div class="stats">
               <span class="pill">${mainStr}</span>
-              ${m.chests ? `<span class="pill gold">Сундуков: ${m.chests}</span>` : ""}
+              ${m.chests != null ? `<span class="pill gold">Сундуков: ${m.chests}</span>` : ""}
+              ${m.chestsT3 != null ? `<span class="pill" style="color:#f59e0b;border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.12);">T3: ${m.chestsT3}</span>` : ""}
+              ${m.enoughKeys === true ? `<span class="pill" style="color:#34d399;border-color:rgba(52,211,153,0.45);background:rgba(52,211,153,0.1);">Ключи: хватает ✓</span>` : ""}
+              ${m.enoughKeys === false ? `<span class="pill boss">Ключей не хватает ✗</span>` : ""}
+              ${(m.keys ?? L?.keyCount) ? `<span class="pill">Ключей: ${m.keys ?? L.keyCount}</span>` : ""}
               ${L?.xpBonus ? `<span class="pill xp">+${L.xpBonus} XP</span>` : ""}
               ${L?.goldBonus ? `<span class="pill gold">+${L.goldBonus} Gold</span>` : ""}
               ${L?.hasBoss ? `<span class="pill boss">BOSS</span>` : ""}
               ${L?.secretCount ? `<span class="pill secret">Секреток: ${L.secretCount}</span>` : ""}
-              ${L?.keyCount ? `<span class="pill">Ключей: ${L.keyCount}</span>` : ""}
               ${(m.tags || []).map(t => `<span class="pill tag-pill" data-tag="${t}" style="cursor:pointer;color:#38bdf8;border-color:rgba(56,189,248,0.35);">#${t}</span>`).join("")}
             </div>
             <div class="card-actions">

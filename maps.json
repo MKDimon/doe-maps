@@ -5,7 +5,7 @@
                  {
                      "id":  "hub-943911838",
                      "title":  "Помраченные Чертоги",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 7 из 11 комнат (глубина 1), секреток: 2, базовый бонус +2875 XP / +160 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Underworld",
                      "gameMode":  "DungeonRaid",
@@ -965,7 +965,7 @@
                  {
                      "id":  "hub-977675701",
                      "title":  "Одинокое Испытание",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 2 из 6 комнат (глубина 2), спавнов ключей: 3, базовый бонус +2250 XP / +110 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Underworld",
                      "gameMode":  "CrystalHunt",
@@ -1849,7 +1849,7 @@
                  {
                      "id":  "hub-1565197476",
                      "title":  "Прибыльные Пещеры",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 1 из 4 комнат (глубина 1), базовый бонус +2000 XP / +90 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Underworld",
                      "gameMode":  "SoulHarvest",
@@ -2208,7 +2208,7 @@
                  {
                      "id":  "hub-1993642919",
                      "title":  "Глубины Скорби",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 6 из 13 комнат (глубина 2), секреток: 2, базовый бонус +3125 XP / +180 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Sandstorm",
                      "gameMode":  "DungeonRaid",
@@ -3127,7 +3127,7 @@
                  {
                      "id":  "hub-1994006858",
                      "title":  "Бастион Шепота",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 2 из 5 комнат (глубина 1), спавнов ключей: 3, базовый бонус +2125 XP / +100 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Sandstorm",
                      "gameMode":  "CrystalHunt",
@@ -3727,7 +3727,7 @@
                  {
                      "id":  "hub-439386177",
                      "title":  "Бездны Пыли",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 1 из 5 комнат (глубина 1), базовый бонус +2125 XP / +100 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Sandstorm",
                      "gameMode":  "SoulHarvest",
@@ -4328,7 +4328,7 @@
                  {
                      "id":  "hub-2090110430",
                      "title":  "Заколдованные Туннели",
-                     "description":  "Exported from Hub scanner (Easy, Level2)",
+                     "description":  "Маршрут: 8 из 17 комнат (глубина 2), базовый бонус +3625 XP / +220 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Sandstorm",
                      "gameMode":  "DungeonRaid",
@@ -6216,7 +6216,7 @@
                  {
                      "id":  "hub-54198632",
                      "title":  "Опустошенные Своды",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 6 из 13 комнат (глубина 2), секреток: 1, базовый бонус +3125 XP / +180 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Vilehalls",
                      "gameMode":  "DungeonRaid",
@@ -7089,7 +7089,7 @@
                  {
                      "id":  "hub-1593829314",
                      "title":  "Твердыня Чумы",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 2 из 7 комнат (глубина 2), спавнов ключей: 3, базовый бонус +2375 XP / +120 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Vilehalls",
                      "gameMode":  "CrystalHunt",
@@ -7811,7 +7811,7 @@
                  {
                      "id":  "hub-1897332574",
                      "title":  "Гноящаяся Темница",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 1 из 4 комнат (глубина 1), базовый бонус +2000 XP / +90 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Vilehalls",
                      "gameMode":  "SoulHarvest",
@@ -8302,7 +8302,7 @@
                  {
                      "id":  "hub-471525068",
                      "title":  "Лихое Подземелье",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 8 из 18 комнат (глубина 2), секреток: 4, базовый бонус +3750 XP / +230 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "LavaForge",
                      "gameMode":  "DungeonRaid",
@@ -10335,7 +10335,7 @@
                  {
                      "id":  "hub-205494180",
                      "title":  "Каземат Ужаса",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 2 из 7 комнат (глубина 2), спавнов ключей: 3, базовый бонус +2375 XP / +120 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "LavaForge",
                      "gameMode":  "CrystalHunt",
@@ -11091,7 +11091,7 @@
                  {
                      "id":  "hub-757891987",
                      "title":  "Стигийские Палаты",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 1 из 6 комнат (глубина 1), секреток: 1, базовый бонус +2250 XP / +110 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "LavaForge",
                      "gameMode":  "SoulHarvest",
@@ -11819,7 +11819,7 @@
                  {
                      "id":  "hub-823681375",
                      "title":  "Пепельный Монастырь",
-                     "description":  "Exported from Hub scanner (Easy, Level2)",
+                     "description":  "Маршрут: 7 из 13 комнат (глубина 2), секреток: 1, базовый бонус +3125 XP / +180 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "LavaForge",
                      "gameMode":  "DungeonRaid",
@@ -13028,7 +13028,7 @@
                  {
                      "id":  "hub-23504617",
                      "title":  "Затерянные Катакомбы",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 6 из 12 комнат (глубина 2), секреток: 3, базовый бонус +3000 XP / +170 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Stormgrave",
                      "gameMode":  "DungeonRaid",
@@ -14653,7 +14653,7 @@
                  {
                      "id":  "hub-880840061",
                      "title":  "Грозные Руины",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 2 из 6 комнат (глубина 2), спавнов ключей: 3, базовый бонус +2250 XP / +110 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Stormgrave",
                      "gameMode":  "CrystalHunt",
@@ -15837,7 +15837,7 @@
                  {
                      "id":  "hub-2075978053",
                      "title":  "Каменные курганы Молний",
-                     "description":  "Exported from Hub scanner (Easy, None)",
+                     "description":  "Маршрут: 1 из 6 комнат (глубина 1), секреток: 2, базовый бонус +2250 XP / +110 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Stormgrave",
                      "gameMode":  "SoulHarvest",
@@ -16733,7 +16733,7 @@
                  {
                      "id":  "hub-1270260235",
                      "title":  "Ужасные Провалы",
-                     "description":  "Exported from Hub scanner (Easy, Level2)",
+                     "description":  "Маршрут: 7 из 12 комнат (глубина 2), базовый бонус +3000 XP / +170 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
                      "author":  "HubScanner",
                      "realm":  "Stormgrave",
                      "gameMode":  "DungeonRaid",

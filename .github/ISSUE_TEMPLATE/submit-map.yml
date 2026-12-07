@@ -7,25 +7,53 @@ body:
     id: map_code
     attributes:
       label: Share Code (DOE1-...)
-      description: Click COPY CODE in the DoeMapShare VR panel and paste the DOE1-... code here.
+      description: Click COPY or UPLOAD in the DoeMapShare VR panel.
       placeholder: "DOE1-eyJ2IjoxLCJyIjoiVW5kZXJ3b3JsZCIsImdtIjoiRHVuZ2VvblJhaWQiLCJzIjoxMjM0NTZ9"
     validations:
       required: true
 
   - type: input
-    id: title
+    id: title_field
     attributes:
       label: Map Title
       description: Short catchy name for this dungeon
-      placeholder: "Fast 7-Chest Lava Forge"
+      placeholder: "Fast 7-Chest (3x T3) Lava Forge"
     validations:
       required: true
 
   - type: input
     id: chests
     attributes:
-      label: Chest Count (optional)
+      label: Total Chests (optional)
       placeholder: "7"
+    validations:
+      required: false
+
+  - type: input
+    id: chests_t3
+    attributes:
+      label: Tier 3 Chests (optional)
+      description: How many Tier 3 chests are in this dungeon?
+      placeholder: "3"
+    validations:
+      required: false
+
+  - type: input
+    id: keys
+    attributes:
+      label: Keys Count (optional)
+      placeholder: "3"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: enough_keys
+    attributes:
+      label: Enough Keys for all chests & gates?
+      options:
+        - "Unknown"
+        - "Yes (хватает на всё)"
+        - "No (ключей не хватает)"
     validations:
       required: false
 
@@ -33,7 +61,7 @@ body:
     id: tags
     attributes:
       label: Tags (comma-separated, optional)
-      placeholder: "farm, fast, boss, chests"
+      placeholder: "farm, fast, boss, t3-chests, speedrun, solo, coop"
     validations:
       required: false
 
@@ -41,8 +69,8 @@ body:
     id: description
     attributes:
       label: Description
-      description: Why is this dungeon worth running? (chest locations, difficulty, speedrun notes)
-      placeholder: "Short main path to boss with 7 chests and 1 secret room."
+      description: Describe route, where T3 chests are located, key tips, boss notes, etc.
+      placeholder: "3x T3 chests on main path, 2 keys drop before the locked gate — enough for every chest."
     validations:
       required: false
 
@@ -50,7 +78,7 @@ body:
     id: layout_json
     attributes:
       label: 2D Layout JSON (optional — from UserData/DoeMapShare/LastSharedMap.json)
-      description: Paste the contents of LastSharedMap.json (or just its "layout" object) to show the exact 2D blueprint on the website.
+      description: Auto-filled by UPLOAD when small enough, or paste LastSharedMap.json to show the 2D blueprint on the website.
       placeholder: '{"rooms":[...],"doors":[...]}'
     validations:
       required: false

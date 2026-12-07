@@ -66,10 +66,16 @@ jobs:
 
           title = extract_section("Map Title") or payload.get("t") or f"{realm} #{seed}"
           desc = extract_section("Description") or payload.get("d") or ""
-          chests_raw = extract_section("Chest Count (optional)")
+          chests_raw = extract_section("Total Chests (optional)") or extract_section("Chest Count (optional)")
           chests = int(chests_raw) if chests_raw.isdigit() else payload.get("c")
+          chests_t3_raw = extract_section("Tier 3 Chests (optional)")
+          chests_t3 = int(chests_t3_raw) if chests_t3_raw.isdigit() else payload.get("c3")
+          keys_raw = extract_section("Keys Count (optional)")
+          keys_count = int(keys_raw) if keys_raw.isdigit() else payload.get("k")
+          enough_raw = extract_section("Enough Keys for all chests & gates?")
+          enough_keys = True if enough_raw.startswith("Yes") else (False if enough_raw.startswith("No") else payload.get("ek"))
           tags_raw = extract_section("Tags (comma-separated, optional)")
-          tags = [t.strip().lower() for t in tags_raw.split(",") if t.strip()] if tags_raw else []
+          tags = [t.strip().lower() for t in tags_raw.split(",") if t.strip()] if tags_raw else (payload.get("g") or [])
 
           # Optional 2D layout JSON (accepts either full LastSharedMap.json or raw layout object)
           layout = None
@@ -123,8 +129,14 @@ jobs:
               entry["nameIDs"] = payload["n"]
           if chests is not None:
               entry["chests"] = chests
+          if chests_t3 is not None:
+              entry["chestsT3"] = chests_t3
+          if keys_count is not None:
+              entry["keys"] = keys_count
+          if enough_keys is not None:
+              entry["enoughKeys"] = enough_keys
           if tags:
-              entry["tags"] = tags[:6]
+              entry["tags"] = tags[:8]
           if layout and isinstance(layout.get("rooms"), list):
               entry["rooms"] = len(layout["rooms"])
               entry["layout"] = layout
