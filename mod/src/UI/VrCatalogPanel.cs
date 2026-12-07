@@ -36,6 +36,7 @@ public sealed class VrCatalogPanel
     private TextMeshPro? _lblRealmFilter;
     private TextMeshPro? _lblModeFilter;
     private TextMeshPro? _lblTagFilter;
+    private TextMeshPro? _lblTagToggle;
     private readonly List<InteractableButton> _rowButtons = new();
     private readonly List<TextMeshPro> _rowLabels = new();
     private Texture2D? _blueprintTex;
@@ -44,7 +45,8 @@ public sealed class VrCatalogPanel
     private int _srcIdx;
     private int _realmIdx;
     private int _modeIdx;
-    private int _tagIdx;
+    private int _tagIdx = 1; // points to a tag in MapTags.FilterTags[1..]
+    private readonly HashSet<string> _activeTags = new(StringComparer.OrdinalIgnoreCase);
     private int _page;
     private int _selectedIndex;
     private string _actionMessage = "";
@@ -122,10 +124,10 @@ public sealed class VrCatalogPanel
                 _catalog.LastStatus,
                 new Vector3(0f, 0.378f, -0.02f), 0.22f, new Vector2(1.08f, 0.05f), TextAlignmentOptions.Center);
 
-            // Filter row (4 buttons: SRC | REALM | MODE | TAG)
-            var filterSize = new Vector2(0.252f, 0.058f);
+            // Filter row: SRC | REALM | MODE | TAG (cycle) | +/- (AND toggle/clear)
+            var filterSize = new Vector2(0.215f, 0.058f);
             CreateButton(templateBtn, templateTmp, _panelRoot.transform, "Btn_FilterSrc", "SRC: ALL",
-                new Vector3(-0.399f, 0.312f, -0.02f), filterSize, () =>
+                new Vector3(-0.422f, 0.312f, -0.02f), filterSize, () =>
                 {
                     _srcIdx = (_srcIdx + 1) % SourceFilters.Length;
                     _page = 0;
@@ -134,7 +136,7 @@ public sealed class VrCatalogPanel
                 }, out _lblSrcFilter);
 
             CreateButton(templateBtn, templateTmp, _panelRoot.transform, "Btn_FilterRealm", "REALM: ALL",
-                new Vector3(-0.133f, 0.312f, -0.02f), filterSize, () =>
+                new Vector3(-0.197f, 0.312f, -0.02f), filterSize, () =>
                 {
                     _realmIdx = (_realmIdx + 1) % RealmFilters.Length;
                     _page = 0;
@@ -143,7 +145,7 @@ public sealed class VrCatalogPanel
                 }, out _lblRealmFilter);
 
             CreateButton(templateBtn, templateTmp, _panelRoot.transform, "Btn_FilterMode", "MODE: ALL",
-                new Vector3(0.133f, 0.312f, -0.02f), filterSize, () =>
+                new Vector3(0.028f, 0.312f, -0.02f), filterSize, () =>
                 {
                     _modeIdx = (_modeIdx + 1) % ModeFilters.Length;
                     _page = 0;
@@ -151,14 +153,25 @@ public sealed class VrCatalogPanel
                     RefreshUI();
                 }, out _lblModeFilter);
 
-            CreateButton(templateBtn, templateTmp, _panelRoot.transform, "Btn_FilterTag", "TAG: ALL",
-                new Vector3(0.399f, 0.312f, -0.02f), filterSize, () =>
+            CreateButton(templateBtn, templateTmp, _panelRoot.transform, "Btn_FilterTag", "#FAST",
+                new Vector3(0.253f, 0.312f, -0.02f), filterSize, () =>
                 {
                     _tagIdx = (_tagIdx + 1) % MapTags.FilterTags.Length;
+                    RefreshUI();
+                }, out _lblTagFilter);
+
+            CreateButton(templateBtn, templateTmp, _panelRoot.transform, "Btn_TagToggle", "+TAG",
+                new Vector3(0.450f, 0.312f, -0.02f), new Vector2(0.155f, 0.058f), () =>
+                {
+                    string cur = MapTags.FilterTags[_tagIdx];
+                    if (cur == "ALL")
+                        _activeTags.Clear();
+                    else if (!_activeTags.Remove(cur))
+                        _activeTags.Add(cur);
                     _page = 0;
                     _selectedIndex = 0;
                     RefreshUI();
-                }, out _lblTagFilter);
+                }, out _lblTagToggle);
 
             // Left column: 5 Map rows (x = -0.18, width = 0.70)
             _rowButtons.Clear();
@@ -377,10 +390,10 @@ public sealed class VrCatalogPanel
         string src = SourceFilters[_srcIdx];
         string realm = RealmFilters[_realmIdx];
         string mode = ModeFilters[_modeIdx];
-        string tag = MapTags.FilterTags[_tagIdx];
+        string curTag = MapTags.FilterTags[_tagIdx];
 
         var mySaved = DungeonGameBridge.GetMySavedDungeons();
-        _filtered = _catalog.GetFiltered(mySaved, src, realm, mode, tag);
+        _filtered = _catalog.GetFiltered(mySaved, src, realm, mode, _activeTags);
 
         int totalPages = Math.Max(1, (_filtered.Count + RowsPerPage - 1) / RowsPerPage);
         _page = Math.Clamp(_page, 0, totalPages - 1);
@@ -388,12 +401,23 @@ public sealed class VrCatalogPanel
         else _selectedIndex = Math.Clamp(_selectedIndex, 0, _filtered.Count - 1);
 
         if (_lblSrcFilter != null) _lblSrcFilter.text = $"SRC: {src}";
-        if (_lblRealmFilter != null) _lblRealmFilter.text = $"REALM: {(realm == "ALL" ? "ALL" : MapEntry.ShortRealm(realm))}";
-        if (_lblModeFilter != null) _lblModeFilter.text = $"MODE: {(mode == "ALL" ? "ALL" : MapEntry.ShortMode(mode))}";
-        if (_lblTagFilter != null) _lblTagFilter.text = $"TAG: {tag.ToUpperInvariant()}";
+        if (_lblRealmFilter != null) _lblRealmFilter.text = $"RLM: {(realm == "ALL" ? "ALL" : MapEntry.ShortRealm(realm))}";
+        if (_lblModeFilter != null) _lblModeFilter.text = $"MOD: {(mode == "ALL" ? "ALL" : MapEntry.ShortMode(mode))}";
+        if (_lblTagFilter != null) _lblTagFilter.text = curTag == "ALL" ? "TAG: CLR" : $"#{curTag.ToUpperInvariant()}";
+        if (_lblTagToggle != null)
+        {
+            _lblTagToggle.text = curTag == "ALL"
+                ? $"CLR ({_activeTags.Count})"
+                : (_activeTags.Contains(curTag) ? "-REM" : "+ADD");
+        }
 
         if (_statusText != null)
-            _statusText.text = string.IsNullOrEmpty(_actionMessage) ? _catalog.LastStatus : _actionMessage;
+        {
+            string tagBanner = _activeTags.Count > 0
+                ? $"AND: {string.Join(" ", _activeTags.Select(t => $"#{t}"))}  |  "
+                : "";
+            _statusText.text = tagBanner + (string.IsNullOrEmpty(_actionMessage) ? _catalog.LastStatus : _actionMessage);
+        }
 
         if (_pageText != null)
             _pageText.text = $"{_page + 1} / {totalPages} ({_filtered.Count})";

@@ -203,7 +203,7 @@ public sealed class CatalogService
         string sourceFilter,
         string realmFilter,
         string modeFilter,
-        string tagFilter = "ALL")
+        ICollection<string>? requiredTags = null)
     {
         var combined = new List<MapEntry>();
         var seen = new HashSet<string>();
@@ -229,10 +229,11 @@ public sealed class CatalogService
                 if (seen.Add("MY:" + m.UniqueKey)) combined.Add(m);
         }
 
+        bool hasTags = requiredTags != null && requiredTags.Count > 0;
         return combined.Where(m =>
             (realmFilter == "ALL" || m.Realm.Equals(realmFilter, StringComparison.OrdinalIgnoreCase)) &&
             (modeFilter == "ALL" || m.GameMode.Equals(modeFilter, StringComparison.OrdinalIgnoreCase)) &&
-            (tagFilter == "ALL" || (m.Tags != null && m.Tags.Any(t => t.Equals(tagFilter, StringComparison.OrdinalIgnoreCase))))
+            (!hasTags || (m.Tags != null && requiredTags!.All(req => m.Tags.Any(t => t.Equals(req, StringComparison.OrdinalIgnoreCase)))))
         ).ToList();
     }
 }

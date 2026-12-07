@@ -104,6 +104,31 @@
       padding: 12px 14px;
     }
     .toolbar input[type="search"] { flex: 1; min-width: 200px; }
+    .tag-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .tag-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .tag-chip:hover { border-color: var(--accent); color: var(--text); }
+    .tag-chip.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+      color: #e0f2fe;
+    }
+
     .legend {
       display: flex;
       flex-wrap: wrap;
@@ -337,21 +362,6 @@
         <option>Challenge</option>
         <option>TombExtraction</option>
       </select>
-      <select id="tagFilter">
-        <option value="ALL">Все теги</option>
-        <option value="fast">#fast</option>
-        <option value="boss">#boss</option>
-        <option value="t3-chests">#t3-chests</option>
-        <option value="chests">#chests</option>
-        <option value="farm">#farm</option>
-        <option value="secret">#secret</option>
-        <option value="keys">#keys</option>
-        <option value="high-xp">#high-xp</option>
-        <option value="large">#large</option>
-        <option value="speedrun">#speedrun</option>
-        <option value="solo">#solo</option>
-        <option value="coop">#coop</option>
-      </select>
       <select id="sortBy">
         <option value="newest">Сначала новые</option>
         <option value="xp">По XP бонусу</option>
@@ -362,6 +372,8 @@
         <input type="checkbox" id="bossOnly" /> <span id="lblBossOnly">Только с боссом</span>
       </label>
     </div>
+
+    <div id="tagBar" class="tag-bar"></div>
 
     <div class="legend">
       <span class="legend-item"><span class="dot" style="background:#34d399"></span>Start</span>
@@ -18237,6 +18249,8 @@
     let allMaps = [];
     let currentModalMap = null;
     let lang = localStorage.getItem("doe_lang") || "en";
+    const STANDARD_TAGS = ["fast", "boss", "t3-chests", "chests", "farm", "secret", "keys", "high-xp", "large", "speedrun", "solo", "coop"];
+    const activeTags = new Set();
 
     const I18N = {
       ru: {
@@ -18332,7 +18346,7 @@
       document.getElementById("searchInput").placeholder = t("search");
       document.getElementById("realmFilter").options[0].textContent = t("allRealms");
       document.getElementById("modeFilter").options[0].textContent = t("allModes");
-      document.getElementById("tagFilter").options[0].textContent = t("allTags");
+      renderTagBar();
       const sb = document.getElementById("sortBy");
       sb.options[0].textContent = t("sortNewest");
       sb.options[1].textContent = t("sortXp");
@@ -18598,18 +18612,45 @@
       document.getElementById("inspectorModal").classList.add("open");
     }
 
+    function renderTagBar() {
+      const bar = document.getElementById("tagBar");
+      const label = lang === "ru" ? "Теги (И):" : "Tags (AND):";
+      const clr = lang === "ru" ? "Сброс" : "Clear";
+      bar.innerHTML = `<span style="font-size:12px;color:var(--muted);margin-right:4px;">${label}</span>` +
+        STANDARD_TAGS.map(tg => `<span class="tag-chip ${activeTags.has(tg) ? "active" : ""}" data-tg="${tg}">#${tg}</span>`).join("") +
+        (activeTags.size > 0 ? `<span class="tag-chip" data-clear="1" style="border-color:rgba(248,113,113,0.45);color:#f87171;">✕ ${clr} (${activeTags.size})</span>` : "");
+
+      bar.querySelectorAll(".tag-chip").forEach(el => {
+        el.addEventListener("click", () => {
+          if (el.hasAttribute("data-clear")) {
+            activeTags.clear();
+          } else {
+            const tg = el.getAttribute("data-tg");
+            if (activeTags.has(tg)) activeTags.delete(tg);
+            else activeTags.add(tg);
+          }
+          renderTagBar();
+          renderGrid();
+        });
+      });
+    }
+
     function renderGrid() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const realm = document.getElementById("realmFilter").value;
       const mode = document.getElementById("modeFilter").value;
-      const tag = document.getElementById("tagFilter").value;
       const sortBy = document.getElementById("sortBy").value;
       const bossOnly = document.getElementById("bossOnly").checked;
 
       let list = allMaps.filter(m => {
         if (realm !== "ALL" && m.realm !== realm) return false;
         if (mode !== "ALL" && m.gameMode !== mode) return false;
-        if (tag !== "ALL" && !(m.tags && m.tags.some(t => t.toLowerCase() === tag))) return false;
+        if (activeTags.size > 0) {
+          const mapTags = new Set((m.tags || []).map(x => x.toLowerCase()));
+          for (const req of activeTags) {
+            if (!mapTags.has(req)) return false;
+          }
+        }
         if (bossOnly && !(m.layout && m.layout.hasBoss)) return false;
         if (q) {
           const hay = `${m.title} ${m.description} ${m.author} ${m.realm} ${m.gameMode} ${m.seed} ${(m.tags || []).join(" ")}`.toLowerCase();
@@ -18679,9 +18720,10 @@
         card.querySelectorAll(".tag-pill").forEach(el => {
           el.addEventListener("click", (ev) => {
             ev.stopPropagation();
-            const selTag = el.getAttribute("data-tag");
-            const tf = document.getElementById("tagFilter");
-            tf.value = (tf.value === selTag) ? "ALL" : selTag;
+            const selTag = el.getAttribute("data-tag").toLowerCase();
+            if (activeTags.has(selTag)) activeTags.delete(selTag);
+            else activeTags.add(selTag);
+            renderTagBar();
             renderGrid();
           });
         });
@@ -18706,7 +18748,6 @@
     document.getElementById("searchInput").addEventListener("input", renderGrid);
     document.getElementById("realmFilter").addEventListener("change", renderGrid);
     document.getElementById("modeFilter").addEventListener("change", renderGrid);
-    document.getElementById("tagFilter").addEventListener("change", renderGrid);
     document.getElementById("sortBy").addEventListener("change", renderGrid);
     document.getElementById("bossOnly").addEventListener("change", renderGrid);
 
