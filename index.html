@@ -18569,8 +18569,9 @@
 
     function openInspector(map) {
       currentModalMap = map;
-      document.getElementById("modalTitle").textContent = map.title;
-      document.getElementById("modalSub").textContent = `${map.realm} / ${map.gameMode} • Seed ${map.seed} • Автор: ${map.author}`;
+      const mapTitle = (lang === "ru" && map.titleRu) ? map.titleRu : map.title;
+      document.getElementById("modalTitle").textContent = mapTitle;
+      document.getElementById("modalSub").textContent = `${map.realm} / ${map.gameMode} • Seed ${map.seed} • ${t("author")}: ${map.author}`;
       document.getElementById("modalCodeBox").textContent = encodeDoeCode(map);
       const wrap = document.getElementById("modalSvgWrap");
       wrap.innerHTML = renderBlueprintSvg(map.layout, true);
@@ -18636,6 +18637,8 @@
         const roomCount = m.rooms || L?.rooms?.length || "?";
         const mainStr = L ? `${L.mainPathCount}/${roomCount} ${t("roomsUnit")}` : `${roomCount} ${t("roomsUnit")}`;
 
+        const mTitle = (lang === "ru" && m.titleRu) ? m.titleRu : m.title;
+        const mDesc = (lang === "ru" && m.descriptionRu) ? m.descriptionRu : (m.description || "");
         card.innerHTML = `
           <div class="blueprint-box">
             ${renderBlueprintSvg(L, false)}
@@ -18643,13 +18646,13 @@
             <span class="blueprint-expand">${t("openSchema")}</span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">${m.title}</h3>
+            <h3 class="card-title">${mTitle}</h3>
             <div class="card-meta">
               <span>Seed: <b>${m.seed}</b></span>
               <span>${t("author")}: ${m.author}</span>
               <span>${m.createdAt || ""}</span>
             </div>
-            <p class="card-desc">${m.description || ""}</p>
+            <p class="card-desc">${mDesc}</p>
             <div class="stats">
               <span class="pill">${mainStr}</span>
               ${m.chests != null ? `<span class="pill gold">${t("chests")}: ${m.chests}</span>` : ""}

@@ -4,8 +4,8 @@
     "maps":  [
                  {
                      "id":  "hub-943911838",
-                     "title":  "Помраченные Чертоги",
-                     "description":  "Маршрут: 7 из 11 комнат (глубина 1), секреток: 2, базовый бонус +2875 XP / +160 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Darkened Halls",
+                     "description":  "Route: 7/11 rooms (depth 1), secrets: 2, base bonus +2875 XP / +160 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Underworld",
                      "gameMode":  "DungeonRaid",
@@ -960,12 +960,14 @@
                      "tags":  [
                                   "secret",
                                   "large"
-                              ]
+                              ],
+                     "titleRu":  "Помраченные Чертоги",
+                     "descriptionRu":  "Маршрут: 7 из 11 комнат (глубина 1), секреток: 2, базовый бонус +2875 XP / +160 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-977675701",
-                     "title":  "Одинокое Испытание",
-                     "description":  "Маршрут: 2 из 6 комнат (глубина 2), спавнов ключей: 3, базовый бонус +2250 XP / +110 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Solitary Trial",
+                     "description":  "Route: 2/6 rooms (depth 2), key spawns: 3, base bonus +2250 XP / +110 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Underworld",
                      "gameMode":  "CrystalHunt",
@@ -1844,12 +1846,14 @@
                      "tags":  [
                                   "fast",
                                   "keys"
-                              ]
+                              ],
+                     "titleRu":  "Одинокое Испытание",
+                     "descriptionRu":  "Маршрут: 2 из 6 комнат (глубина 2), спавнов ключей: 3, базовый бонус +2250 XP / +110 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-1565197476",
-                     "title":  "Прибыльные Пещеры",
-                     "description":  "Маршрут: 1 из 4 комнат (глубина 1), базовый бонус +2000 XP / +90 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Bountiful Caverns",
+                     "description":  "Route: 1/4 rooms (depth 1), base bonus +2000 XP / +90 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Underworld",
                      "gameMode":  "SoulHarvest",
@@ -2203,12 +2207,14 @@
                      "UniqueKey":  "underworld|soulharvest|1565197476",
                      "tags":  [
                                   "fast"
-                              ]
+                              ],
+                     "titleRu":  "Прибыльные Пещеры",
+                     "descriptionRu":  "Маршрут: 1 из 4 комнат (глубина 1), базовый бонус +2000 XP / +90 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-1993642919",
-                     "title":  "Глубины Скорби",
-                     "description":  "Маршрут: 6 из 13 комнат (глубина 2), секреток: 2, базовый бонус +3125 XP / +180 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Depths of Sorrow",
+                     "description":  "Route: 6/13 rooms (depth 2), secrets: 2, base bonus +3125 XP / +180 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Sandstorm",
                      "gameMode":  "DungeonRaid",
@@ -3122,12 +3128,14 @@
                                   "secret",
                                   "high-xp",
                                   "large"
-                              ]
+                              ],
+                     "titleRu":  "Глубины Скорби",
+                     "descriptionRu":  "Маршрут: 6 из 13 комнат (глубина 2), секреток: 2, базовый бонус +3125 XP / +180 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-1994006858",
-                     "title":  "Бастион Шепота",
-                     "description":  "Маршрут: 2 из 5 комнат (глубина 1), спавнов ключей: 3, базовый бонус +2125 XP / +100 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Bastion of Whispers",
+                     "description":  "Route: 2/5 rooms (depth 1), key spawns: 3, base bonus +2125 XP / +100 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Sandstorm",
                      "gameMode":  "CrystalHunt",
@@ -3722,12 +3730,14 @@
                      "tags":  [
                                   "fast",
                                   "keys"
-                              ]
+                              ],
+                     "titleRu":  "Бастион Шепота",
+                     "descriptionRu":  "Маршрут: 2 из 5 комнат (глубина 1), спавнов ключей: 3, базовый бонус +2125 XP / +100 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-439386177",
-                     "title":  "Бездны Пыли",
-                     "description":  "Маршрут: 1 из 5 комнат (глубина 1), базовый бонус +2125 XP / +100 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Abyss of Dust",
+                     "description":  "Route: 1/5 rooms (depth 1), base bonus +2125 XP / +100 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Sandstorm",
                      "gameMode":  "SoulHarvest",
@@ -4323,12 +4333,14 @@
                      "UniqueKey":  "sandstorm|soulharvest|439386177",
                      "tags":  [
                                   "fast"
-                              ]
+                              ],
+                     "titleRu":  "Бездны Пыли",
+                     "descriptionRu":  "Маршрут: 1 из 5 комнат (глубина 1), базовый бонус +2125 XP / +100 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-2090110430",
-                     "title":  "Заколдованные Туннели",
-                     "description":  "Маршрут: 8 из 17 комнат (глубина 2), базовый бонус +3625 XP / +220 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Enchanted Tunnels",
+                     "description":  "Route: 8/17 rooms (depth 2), base bonus +3625 XP / +220 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Sandstorm",
                      "gameMode":  "DungeonRaid",
@@ -6211,12 +6223,14 @@
                      "tags":  [
                                   "high-xp",
                                   "large"
-                              ]
+                              ],
+                     "titleRu":  "Заколдованные Туннели",
+                     "descriptionRu":  "Маршрут: 8 из 17 комнат (глубина 2), базовый бонус +3625 XP / +220 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-54198632",
-                     "title":  "Опустошенные Своды",
-                     "description":  "Маршрут: 6 из 13 комнат (глубина 2), секреток: 1, базовый бонус +3125 XP / +180 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Desolated Vaults",
+                     "description":  "Route: 6/13 rooms (depth 2), secrets: 1, base bonus +3125 XP / +180 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Vilehalls",
                      "gameMode":  "DungeonRaid",
@@ -7084,12 +7098,14 @@
                                   "secret",
                                   "high-xp",
                                   "large"
-                              ]
+                              ],
+                     "titleRu":  "Опустошенные Своды",
+                     "descriptionRu":  "Маршрут: 6 из 13 комнат (глубина 2), секреток: 1, базовый бонус +3125 XP / +180 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-1593829314",
-                     "title":  "Твердыня Чумы",
-                     "description":  "Маршрут: 2 из 7 комнат (глубина 2), спавнов ключей: 3, базовый бонус +2375 XP / +120 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Stronghold of Plague",
+                     "description":  "Route: 2/7 rooms (depth 2), key spawns: 3, base bonus +2375 XP / +120 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Vilehalls",
                      "gameMode":  "CrystalHunt",
@@ -7806,12 +7822,14 @@
                      "tags":  [
                                   "fast",
                                   "keys"
-                              ]
+                              ],
+                     "titleRu":  "Твердыня Чумы",
+                     "descriptionRu":  "Маршрут: 2 из 7 комнат (глубина 2), спавнов ключей: 3, базовый бонус +2375 XP / +120 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-1897332574",
-                     "title":  "Гноящаяся Темница",
-                     "description":  "Маршрут: 1 из 4 комнат (глубина 1), базовый бонус +2000 XP / +90 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Festering Dungeon",
+                     "description":  "Route: 1/4 rooms (depth 1), base bonus +2000 XP / +90 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Vilehalls",
                      "gameMode":  "SoulHarvest",
@@ -8297,12 +8315,14 @@
                      "UniqueKey":  "vilehalls|soulharvest|1897332574",
                      "tags":  [
                                   "fast"
-                              ]
+                              ],
+                     "titleRu":  "Гноящаяся Темница",
+                     "descriptionRu":  "Маршрут: 1 из 4 комнат (глубина 1), базовый бонус +2000 XP / +90 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-471525068",
-                     "title":  "Лихое Подземелье",
-                     "description":  "Маршрут: 8 из 18 комнат (глубина 2), секреток: 4, базовый бонус +3750 XP / +230 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Wicked Keep",
+                     "description":  "Route: 8/18 rooms (depth 2), secrets: 4, base bonus +3750 XP / +230 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "LavaForge",
                      "gameMode":  "DungeonRaid",
@@ -10330,12 +10350,14 @@
                                   "secret",
                                   "high-xp",
                                   "large"
-                              ]
+                              ],
+                     "titleRu":  "Лихое Подземелье",
+                     "descriptionRu":  "Маршрут: 8 из 18 комнат (глубина 2), секреток: 4, базовый бонус +3750 XP / +230 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-205494180",
-                     "title":  "Каземат Ужаса",
-                     "description":  "Маршрут: 2 из 7 комнат (глубина 2), спавнов ключей: 3, базовый бонус +2375 XP / +120 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Casemate of Dread",
+                     "description":  "Route: 2/7 rooms (depth 2), key spawns: 3, base bonus +2375 XP / +120 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "LavaForge",
                      "gameMode":  "CrystalHunt",
@@ -11086,12 +11108,14 @@
                      "tags":  [
                                   "fast",
                                   "keys"
-                              ]
+                              ],
+                     "titleRu":  "Каземат Ужаса",
+                     "descriptionRu":  "Маршрут: 2 из 7 комнат (глубина 2), спавнов ключей: 3, базовый бонус +2375 XP / +120 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-757891987",
-                     "title":  "Стигийские Палаты",
-                     "description":  "Маршрут: 1 из 6 комнат (глубина 1), секреток: 1, базовый бонус +2250 XP / +110 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Stygian Chambers",
+                     "description":  "Route: 1/6 rooms (depth 1), secrets: 1, base bonus +2250 XP / +110 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "LavaForge",
                      "gameMode":  "SoulHarvest",
@@ -11814,12 +11838,14 @@
                      "tags":  [
                                   "fast",
                                   "secret"
-                              ]
+                              ],
+                     "titleRu":  "Стигийские Палаты",
+                     "descriptionRu":  "Маршрут: 1 из 6 комнат (глубина 1), секреток: 1, базовый бонус +2250 XP / +110 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-823681375",
-                     "title":  "Пепельный Монастырь",
-                     "description":  "Маршрут: 7 из 13 комнат (глубина 2), секреток: 1, базовый бонус +3125 XP / +180 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Ashen Monastery",
+                     "description":  "Route: 7/13 rooms (depth 2), secrets: 1, base bonus +3125 XP / +180 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "LavaForge",
                      "gameMode":  "DungeonRaid",
@@ -13023,12 +13049,14 @@
                                   "secret",
                                   "high-xp",
                                   "large"
-                              ]
+                              ],
+                     "titleRu":  "Пепельный Монастырь",
+                     "descriptionRu":  "Маршрут: 7 из 13 комнат (глубина 2), секреток: 1, базовый бонус +3125 XP / +180 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-23504617",
-                     "title":  "Затерянные Катакомбы",
-                     "description":  "Маршрут: 6 из 12 комнат (глубина 2), секреток: 3, базовый бонус +3000 XP / +170 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Lost Catacombs",
+                     "description":  "Route: 6/12 rooms (depth 2), secrets: 3, base bonus +3000 XP / +170 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Stormgrave",
                      "gameMode":  "DungeonRaid",
@@ -14648,12 +14676,14 @@
                                   "secret",
                                   "high-xp",
                                   "large"
-                              ]
+                              ],
+                     "titleRu":  "Затерянные Катакомбы",
+                     "descriptionRu":  "Маршрут: 6 из 12 комнат (глубина 2), секреток: 3, базовый бонус +3000 XP / +170 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-880840061",
-                     "title":  "Грозные Руины",
-                     "description":  "Маршрут: 2 из 6 комнат (глубина 2), спавнов ключей: 3, базовый бонус +2250 XP / +110 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Formidable Ruins",
+                     "description":  "Route: 2/6 rooms (depth 2), key spawns: 3, base bonus +2250 XP / +110 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Stormgrave",
                      "gameMode":  "CrystalHunt",
@@ -15832,12 +15862,14 @@
                      "tags":  [
                                   "fast",
                                   "keys"
-                              ]
+                              ],
+                     "titleRu":  "Грозные Руины",
+                     "descriptionRu":  "Маршрут: 2 из 6 комнат (глубина 2), спавнов ключей: 3, базовый бонус +2250 XP / +110 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-2075978053",
-                     "title":  "Каменные курганы Молний",
-                     "description":  "Маршрут: 1 из 6 комнат (глубина 1), секреток: 2, базовый бонус +2250 XP / +110 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Cairns of Lightning",
+                     "description":  "Route: 1/6 rooms (depth 1), secrets: 2, base bonus +2250 XP / +110 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Stormgrave",
                      "gameMode":  "SoulHarvest",
@@ -16728,12 +16760,14 @@
                      "tags":  [
                                   "fast",
                                   "secret"
-                              ]
+                              ],
+                     "titleRu":  "Каменные курганы Молний",
+                     "descriptionRu":  "Маршрут: 1 из 6 комнат (глубина 1), секреток: 2, базовый бонус +2250 XP / +110 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  },
                  {
                      "id":  "hub-1270260235",
-                     "title":  "Ужасные Провалы",
-                     "description":  "Маршрут: 7 из 12 комнат (глубина 2), базовый бонус +3000 XP / +170 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения.",
+                     "title":  "Dreadful Chasms",
+                     "description":  "Route: 7/12 rooms (depth 2), base bonus +3000 XP / +170 Gold. T3 chests and key sufficiency can be updated after a run.",
                      "author":  "HubScanner",
                      "realm":  "Stormgrave",
                      "gameMode":  "DungeonRaid",
@@ -17844,7 +17878,9 @@
                      "tags":  [
                                   "high-xp",
                                   "large"
-                              ]
+                              ],
+                     "titleRu":  "Ужасные Провалы",
+                     "descriptionRu":  "Маршрут: 7 из 12 комнат (глубина 2), базовый бонус +3000 XP / +170 Gold. Сундуки T3 и достаточность ключей можно дополнить после прохождения."
                  }
              ]
 }
