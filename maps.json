@@ -13,7 +13,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  11,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -957,7 +956,11 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "underworld|dungeonraid|943911838"
+                     "UniqueKey":  "underworld|dungeonraid|943911838",
+                     "tags":  [
+                                  "secret",
+                                  "large"
+                              ]
                  },
                  {
                      "id":  "hub-977675701",
@@ -970,7 +973,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  6,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -1838,7 +1840,11 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "underworld|crystalhunt|977675701"
+                     "UniqueKey":  "underworld|crystalhunt|977675701",
+                     "tags":  [
+                                  "fast",
+                                  "keys"
+                              ]
                  },
                  {
                      "id":  "hub-1565197476",
@@ -1851,7 +1857,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  4,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -2195,7 +2200,10 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "underworld|soulharvest|1565197476"
+                     "UniqueKey":  "underworld|soulharvest|1565197476",
+                     "tags":  [
+                                  "fast"
+                              ]
                  },
                  {
                      "id":  "hub-1993642919",
@@ -2208,7 +2216,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  13,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -3110,7 +3117,12 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "sandstorm|dungeonraid|1993642919"
+                     "UniqueKey":  "sandstorm|dungeonraid|1993642919",
+                     "tags":  [
+                                  "secret",
+                                  "high-xp",
+                                  "large"
+                              ]
                  },
                  {
                      "id":  "hub-1994006858",
@@ -3123,7 +3135,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  5,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -3707,7 +3718,11 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "sandstorm|crystalhunt|1994006858"
+                     "UniqueKey":  "sandstorm|crystalhunt|1994006858",
+                     "tags":  [
+                                  "fast",
+                                  "keys"
+                              ]
                  },
                  {
                      "id":  "hub-439386177",
@@ -3720,7 +3735,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  5,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -4306,7 +4320,10 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "sandstorm|soulharvest|439386177"
+                     "UniqueKey":  "sandstorm|soulharvest|439386177",
+                     "tags":  [
+                                  "fast"
+                              ]
                  },
                  {
                      "id":  "hub-2090110430",
@@ -4319,7 +4336,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  17,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -6191,7 +6207,11 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "sandstorm|dungeonraid|2090110430"
+                     "UniqueKey":  "sandstorm|dungeonraid|2090110430",
+                     "tags":  [
+                                  "high-xp",
+                                  "large"
+                              ]
                  },
                  {
                      "id":  "hub-54198632",
@@ -6204,7 +6224,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  13,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -7060,7 +7079,12 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "vilehalls|dungeonraid|54198632"
+                     "UniqueKey":  "vilehalls|dungeonraid|54198632",
+                     "tags":  [
+                                  "secret",
+                                  "high-xp",
+                                  "large"
+                              ]
                  },
                  {
                      "id":  "hub-1593829314",
@@ -7073,7 +7097,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  7,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -7779,7 +7802,11 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "vilehalls|crystalhunt|1593829314"
+                     "UniqueKey":  "vilehalls|crystalhunt|1593829314",
+                     "tags":  [
+                                  "fast",
+                                  "keys"
+                              ]
                  },
                  {
                      "id":  "hub-1897332574",
@@ -7792,7 +7819,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  4,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -8268,7 +8294,10 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "vilehalls|soulharvest|1897332574"
+                     "UniqueKey":  "vilehalls|soulharvest|1897332574",
+                     "tags":  [
+                                  "fast"
+                              ]
                  },
                  {
                      "id":  "hub-471525068",
@@ -8281,7 +8310,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  18,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -10297,7 +10325,12 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "lavaforge|dungeonraid|471525068"
+                     "UniqueKey":  "lavaforge|dungeonraid|471525068",
+                     "tags":  [
+                                  "secret",
+                                  "high-xp",
+                                  "large"
+                              ]
                  },
                  {
                      "id":  "hub-205494180",
@@ -10310,7 +10343,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  7,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -11050,7 +11082,11 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "lavaforge|crystalhunt|205494180"
+                     "UniqueKey":  "lavaforge|crystalhunt|205494180",
+                     "tags":  [
+                                  "fast",
+                                  "keys"
+                              ]
                  },
                  {
                      "id":  "hub-757891987",
@@ -11063,7 +11099,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  6,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -11775,7 +11810,11 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "lavaforge|soulharvest|757891987"
+                     "UniqueKey":  "lavaforge|soulharvest|757891987",
+                     "tags":  [
+                                  "fast",
+                                  "secret"
+                              ]
                  },
                  {
                      "id":  "hub-823681375",
@@ -11788,7 +11827,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  13,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -12980,7 +13018,12 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "lavaforge|dungeonraid|823681375"
+                     "UniqueKey":  "lavaforge|dungeonraid|823681375",
+                     "tags":  [
+                                  "secret",
+                                  "high-xp",
+                                  "large"
+                              ]
                  },
                  {
                      "id":  "hub-23504617",
@@ -12993,7 +13036,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  12,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -14601,7 +14643,12 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "stormgrave|dungeonraid|23504617"
+                     "UniqueKey":  "stormgrave|dungeonraid|23504617",
+                     "tags":  [
+                                  "secret",
+                                  "high-xp",
+                                  "large"
+                              ]
                  },
                  {
                      "id":  "hub-880840061",
@@ -14614,7 +14661,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  6,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -15782,7 +15828,11 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "stormgrave|crystalhunt|880840061"
+                     "UniqueKey":  "stormgrave|crystalhunt|880840061",
+                     "tags":  [
+                                  "fast",
+                                  "keys"
+                              ]
                  },
                  {
                      "id":  "hub-2075978053",
@@ -15795,7 +15845,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  6,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -16675,7 +16724,11 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "stormgrave|soulharvest|2075978053"
+                     "UniqueKey":  "stormgrave|soulharvest|2075978053",
+                     "tags":  [
+                                  "fast",
+                                  "secret"
+                              ]
                  },
                  {
                      "id":  "hub-1270260235",
@@ -16688,7 +16741,6 @@
                      "nameIDs":  null,
                      "chests":  null,
                      "rooms":  12,
-                     "tags":  null,
                      "gameVersion":  null,
                      "createdAt":  "2026-12-07",
                      "layout":  {
@@ -17788,7 +17840,11 @@
                                                   ]
                                               ]
                                 },
-                     "UniqueKey":  "stormgrave|dungeonraid|1270260235"
+                     "UniqueKey":  "stormgrave|dungeonraid|1270260235",
+                     "tags":  [
+                                  "high-xp",
+                                  "large"
+                              ]
                  }
              ]
 }

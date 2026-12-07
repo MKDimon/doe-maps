@@ -334,6 +334,20 @@
         <option>Challenge</option>
         <option>TombExtraction</option>
       </select>
+      <select id="tagFilter">
+        <option value="ALL">Все теги</option>
+        <option value="fast">#fast</option>
+        <option value="boss">#boss</option>
+        <option value="chests">#chests</option>
+        <option value="farm">#farm</option>
+        <option value="secret">#secret</option>
+        <option value="keys">#keys</option>
+        <option value="high-xp">#high-xp</option>
+        <option value="large">#large</option>
+        <option value="speedrun">#speedrun</option>
+        <option value="solo">#solo</option>
+        <option value="coop">#coop</option>
+      </select>
       <select id="sortBy">
         <option value="newest">Сначала новые</option>
         <option value="xp">По XP бонусу</option>
@@ -18474,12 +18488,14 @@
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const realm = document.getElementById("realmFilter").value;
       const mode = document.getElementById("modeFilter").value;
+      const tag = document.getElementById("tagFilter").value;
       const sortBy = document.getElementById("sortBy").value;
       const bossOnly = document.getElementById("bossOnly").checked;
 
       let list = allMaps.filter(m => {
         if (realm !== "ALL" && m.realm !== realm) return false;
         if (mode !== "ALL" && m.gameMode !== mode) return false;
+        if (tag !== "ALL" && !(m.tags && m.tags.some(t => t.toLowerCase() === tag))) return false;
         if (bossOnly && !(m.layout && m.layout.hasBoss)) return false;
         if (q) {
           const hay = `${m.title} ${m.description} ${m.author} ${m.realm} ${m.gameMode} ${m.seed} ${(m.tags || []).join(" ")}`.toLowerCase();
@@ -18529,6 +18545,7 @@
               ${L?.hasBoss ? `<span class="pill boss">BOSS</span>` : ""}
               ${L?.secretCount ? `<span class="pill secret">Секреток: ${L.secretCount}</span>` : ""}
               ${L?.keyCount ? `<span class="pill">Ключей: ${L.keyCount}</span>` : ""}
+              ${(m.tags || []).map(t => `<span class="pill tag-pill" data-tag="${t}" style="cursor:pointer;color:#38bdf8;border-color:rgba(56,189,248,0.35);">#${t}</span>`).join("")}
             </div>
             <div class="card-actions">
               <button class="primary btn-copy">Копировать DOE1</button>
@@ -18540,6 +18557,15 @@
         card.querySelector(".blueprint-box").addEventListener("click", () => openInspector(m));
         card.querySelector(".btn-inspect").addEventListener("click", () => openInspector(m));
         card.querySelector(".btn-copy").addEventListener("click", () => copyText(encodeDoeCode(m)));
+        card.querySelectorAll(".tag-pill").forEach(el => {
+          el.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const selTag = el.getAttribute("data-tag");
+            const tf = document.getElementById("tagFilter");
+            tf.value = (tf.value === selTag) ? "ALL" : selTag;
+            renderGrid();
+          });
+        });
         grid.appendChild(card);
       }
     }
@@ -18561,6 +18587,7 @@
     document.getElementById("searchInput").addEventListener("input", renderGrid);
     document.getElementById("realmFilter").addEventListener("change", renderGrid);
     document.getElementById("modeFilter").addEventListener("change", renderGrid);
+    document.getElementById("tagFilter").addEventListener("change", renderGrid);
     document.getElementById("sortBy").addEventListener("change", renderGrid);
     document.getElementById("bossOnly").addEventListener("change", renderGrid);
 
