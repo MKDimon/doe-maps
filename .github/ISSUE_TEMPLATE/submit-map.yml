@@ -1,0 +1,56 @@
+name: Submit Saved Dungeon Map
+description: Add a saved Dungeons of Eternity map to the community catalog
+title: "[Map] "
+labels: ["map-submission"]
+body:
+  - type: input
+    id: map_code
+    attributes:
+      label: Share Code (DOE1-...)
+      description: Click COPY CODE in the DoeMapShare VR panel and paste the DOE1-... code here.
+      placeholder: "DOE1-eyJ2IjoxLCJyIjoiVW5kZXJ3b3JsZCIsImdtIjoiRHVuZ2VvblJhaWQiLCJzIjoxMjM0NTZ9"
+    validations:
+      required: true
+
+  - type: input
+    id: title
+    attributes:
+      label: Map Title
+      description: Short catchy name for this dungeon
+      placeholder: "Fast 7-Chest Lava Forge"
+    validations:
+      required: true
+
+  - type: input
+    id: chests
+    attributes:
+      label: Chest Count (optional)
+      placeholder: "7"
+    validations:
+      required: false
+
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (comma-separated, optional)
+      placeholder: "farm, fast, boss, chests"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Why is this dungeon worth running? (chest locations, difficulty, speedrun notes)
+      placeholder: "Short main path to boss with 7 chests and 1 secret room."
+    validations:
+      required: false
+
+  - type: textarea
+    id: layout_json
+    attributes:
+      label: 2D Layout JSON (optional — from UserData/DoeMapShare/LastSharedMap.json)
+      description: Paste the contents of LastSharedMap.json (or just its "layout" object) to show the exact 2D blueprint on the website.
+      placeholder: '{"rooms":[...],"doors":[...]}'
+    validations:
+      required: false

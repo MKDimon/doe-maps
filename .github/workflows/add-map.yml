@@ -1,0 +1,169 @@
+name: Add Submitted Map to Catalog
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  ingest:
+    # Anti-spam moderation: add the "approved" label to any map-submission issue to auto-commit it.
+    # To auto-accept every issue immediately without manual approval, change 'approved' to 'map-submission'
+    # and add `opened` to `types: [opened, labeled]` above.
+    if: contains(github.event.issue.labels.*.name, 'approved')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout catalog
+        uses: actions/checkout@v4
+
+      - name: Parse DOE1 code + optional 2D layout and update maps.json
+        id: parse
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re
+          from datetime import datetime, timezone
+
+          body = os.environ["ISSUE_BODY"] or ""
+          author = os.environ["ISSUE_AUTHOR"] or "Community"
+
+          def extract_section(heading):
+              m = re.search(rf"###\s*{re.escape(heading)}\s*\n+(.*?)(?=\n###\s|\Z)", body, re.S)
+              if not m:
+                  return ""
+              val = m.group(1).strip()
+              return "" if val == "_No response_" else val
+
+          raw_code = extract_section("Share Code (DOE1-...)")
+          if not raw_code:
+              m = re.search(r"(DOE1-[A-Za-z0-9_-]+)", body)
+              raw_code = m.group(1) if m else ""
+
+          if not raw_code.startswith("DOE1-"):
+              raise SystemExit("ERROR: Valid DOE1-... share code not found in issue body.")
+
+          token = raw_code[5:].strip().split()[0]
+          b64 = token.replace("-", "+").replace("_", "/")
+          b64 += "=" * ((4 - len(b64) % 4) % 4)
+          payload = json.loads(base64.b64decode(b64).decode("utf-8"))
+
+          valid_realms = {"Underworld","Sandstorm","Vilehalls","LavaForge","FrostBound","Stormgrave","Crypts"}
+          valid_modes = {"DungeonRaid","CrystalHunt","SoulHarvest","Challenge","Sandbox","TombExtraction"}
+
+          realm = payload.get("r", "")
+          mode = payload.get("gm", "")
+          seed = int(payload.get("s"))
+          if realm not in valid_realms:
+              raise SystemExit(f"ERROR: Invalid realm '{realm}'")
+          if mode not in valid_modes:
+              raise SystemExit(f"ERROR: Invalid gameMode '{mode}'")
+
+          title = extract_section("Map Title") or payload.get("t") or f"{realm} #{seed}"
+          desc = extract_section("Description") or payload.get("d") or ""
+          chests_raw = extract_section("Chest Count (optional)")
+          chests = int(chests_raw) if chests_raw.isdigit() else payload.get("c")
+          tags_raw = extract_section("Tags (comma-separated, optional)")
+          tags = [t.strip().lower() for t in tags_raw.split(",") if t.strip()] if tags_raw else []
+
+          # Optional 2D layout JSON (accepts either full LastSharedMap.json or raw layout object)
+          layout = None
+          layout_raw = extract_section("2D Layout JSON (optional — from UserData/DoeMapShare/LastSharedMap.json)")
+          if layout_raw:
+              cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", layout_raw.strip(), flags=re.S)
+              try:
+                  parsed = json.loads(cleaned)
+                  if isinstance(parsed, dict):
+                      if isinstance(parsed.get("layout"), dict):
+                          layout = parsed["layout"]
+                      elif isinstance(parsed.get("rooms"), list):
+                          layout = parsed
+              except Exception as ex:
+                  print(f"Warning: could not parse optional layout JSON: {ex}")
+
+          with open("maps.json", "r", encoding="utf-8") as f:
+              doc = json.load(f)
+
+          maps = doc.setdefault("maps", [])
+          key = (realm.lower(), mode.lower(), seed)
+          for existing in maps:
+              if (existing.get("realm","").lower(), existing.get("gameMode","").lower(), int(existing.get("seed", 0))) == key:
+                  if layout and not existing.get("layout"):
+                      existing["layout"] = layout
+                      existing["rooms"] = len(layout.get("rooms", []))
+                      with open("maps.json", "w", encoding="utf-8") as f:
+                          json.dump(doc, f, indent=2, ensure_ascii=False)
+                          f.write("\n")
+                      with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                          out.write("status=updated_layout\n")
+                          out.write(f"map_title={existing.get('title', title)}\n")
+                      raise SystemExit(0)
+                  print("Duplicate map already exists in catalog.")
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                      out.write("status=duplicate\n")
+                  raise SystemExit(0)
+
+          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          entry = {
+              "id": f"{realm.lower()}-{mode.lower()}-{seed}",
+              "title": title[:80],
+              "description": desc[:300],
+              "author": author,
+              "realm": realm,
+              "gameMode": mode,
+              "seed": seed,
+              "createdAt": today,
+          }
+          if payload.get("n"):
+              entry["nameIDs"] = payload["n"]
+          if chests is not None:
+              entry["chests"] = chests
+          if tags:
+              entry["tags"] = tags[:6]
+          if layout and isinstance(layout.get("rooms"), list):
+              entry["rooms"] = len(layout["rooms"])
+              entry["layout"] = layout
+
+          maps.insert(0, entry)
+          doc["updatedAt"] = today
+
+          with open("maps.json", "w", encoding="utf-8") as f:
+              json.dump(doc, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("status=added\n")
+              out.write(f"map_title={title}\n")
+          PY
+
+      - name: Commit updated maps.json
+        if: steps.parse.outputs.status == 'added' || steps.parse.outputs.status == 'updated_layout'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add maps.json
+          git commit -m "Catalog update: ${{ steps.parse.outputs.map_title }} (#${{ github.event.issue.number }})"
+          git push
+
+      - name: Comment and close issue
+        if: steps.parse.outputs.status == 'added' || steps.parse.outputs.status == 'updated_layout'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "Added to `maps.json`! Players can now press **REFRESH** in the DoeMapShare VR panel (or view the 2D blueprint on the catalog site)."
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed"
+            });
