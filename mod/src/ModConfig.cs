@@ -8,6 +8,7 @@ public static class ModConfig
 
     public static MelonPreferences_Category Category { get; private set; } = null!;
     public static MelonPreferences_Entry<string> CatalogUrl { get; private set; } = null!;
+    public static MelonPreferences_Entry<string> Language { get; private set; } = null!;
     public static MelonPreferences_Entry<bool> AutoFetchOnStart { get; private set; } = null!;
     public static MelonPreferences_Entry<bool> PanelVisibleByDefault { get; private set; } = null!;
     public static MelonPreferences_Entry<bool> EnableDesktopHotkeys { get; private set; } = null!;
@@ -35,6 +36,11 @@ public static class ModConfig
             "https://raw.githubusercontent.com/MKDimon/doe-maps/main/maps.json",
             "GitHub Raw Catalog URL",
             "Direct raw URL to maps.json (defaults to MKDimon/doe-maps community catalog).");
+
+        Language = Category.CreateEntry(
+            "Language",
+            "en",
+            "Preferred map language (en / ru)");
 
         AutoFetchOnStart = Category.CreateEntry(
             "AutoFetchOnStart",

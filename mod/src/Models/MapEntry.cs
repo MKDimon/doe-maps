@@ -29,8 +29,14 @@ public sealed class MapEntry
     [JsonPropertyName("title")]
     public string Title { get; set; } = "";
 
+    [JsonPropertyName("titleRu")]
+    public string? TitleRu { get; set; }
+
     [JsonPropertyName("description")]
     public string Description { get; set; } = "";
+
+    [JsonPropertyName("descriptionRu")]
+    public string? DescriptionRu { get; set; }
 
     [JsonPropertyName("author")]
     public string Author { get; set; } = "Unknown";
@@ -79,7 +85,13 @@ public sealed class MapEntry
 
     public string UniqueKey => $"{Realm.ToLowerInvariant()}|{GameMode.ToLowerInvariant()}|{Seed}";
 
-    public string ShortLabel()
+    public string DisplayTitle(bool useRu) =>
+        useRu && !string.IsNullOrWhiteSpace(TitleRu) ? TitleRu! : (string.IsNullOrWhiteSpace(Title) ? $"Seed {Seed}" : Title);
+
+    public string DisplayDescription(bool useRu) =>
+        useRu && !string.IsNullOrWhiteSpace(DescriptionRu) ? DescriptionRu! : (Description ?? "");
+
+    public string ShortLabel(bool useRu = false)
     {
         string srcTag = Source switch
         {
@@ -89,7 +101,7 @@ public sealed class MapEntry
             _ => ""
         };
         string chestStr = Chests.HasValue && Chests.Value > 0 ? $" | {Chests}c" : "";
-        string title = string.IsNullOrWhiteSpace(Title) ? $"Seed {Seed}" : Title;
+        string title = DisplayTitle(useRu);
         if (title.Length > 26) title = title[..25] + "...";
         return $"{srcTag} {title} ({ShortRealm(Realm)}/{ShortMode(GameMode)}{chestStr})";
     }

@@ -398,6 +398,8 @@ public sealed class VrCatalogPanel
         if (_pageText != null)
             _pageText.text = $"{_page + 1} / {totalPages} ({_filtered.Count})";
 
+        bool useRu = string.Equals(ModConfig.Language.Value, "ru", StringComparison.OrdinalIgnoreCase);
+
         for (int i = 0; i < _rowButtons.Count; i++)
         {
             int idx = _page * RowsPerPage + i;
@@ -406,7 +408,7 @@ public sealed class VrCatalogPanel
             if (idx < _filtered.Count)
             {
                 btn.gameObject.SetActive(true);
-                string label = _filtered[idx].ShortLabel();
+                string label = _filtered[idx].ShortLabel(useRu);
                 if (idx == _selectedIndex) label = $"> {label} <";
                 lbl.text = label;
                 lbl.color = idx == _selectedIndex ? new Color(0.22f, 0.82f, 1f, 1f) : Color.white;
@@ -455,11 +457,11 @@ public sealed class VrCatalogPanel
                     lootParts.Add($"<color=#38bdf8>{string.Join(" ", sel.Tags.Select(t => $"#{t}"))}</color>");
 
                 string lootLine = lootParts.Count > 0 ? string.Join(" | ", lootParts) : "";
-                string desc = string.IsNullOrWhiteSpace(sel.Description) ? "" : sel.Description.Trim();
+                string desc = sel.DisplayDescription(useRu).Trim();
                 if (desc.Length > 105) desc = desc[..102] + "...";
 
                 _detailsText.text =
-                    $"<b>{sel.Title}</b> ({sel.Author}) — {sel.Realm}/{sel.GameMode} | Seed: {sel.Seed}{roomsStr}{xpStr}\n" +
+                    $"<b>{sel.DisplayTitle(useRu)}</b> ({sel.Author}) — {sel.Realm}/{sel.GameMode} | Seed: {sel.Seed}{roomsStr}{xpStr}\n" +
                     (string.IsNullOrEmpty(lootLine) ? "" : lootLine + "\n") +
                     desc;
             }
