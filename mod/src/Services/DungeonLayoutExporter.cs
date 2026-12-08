@@ -1,3 +1,4 @@
+using System.Collections;
 using DoeMapShare.Models;
 using Il2Cpp;
 using MelonLoader;
@@ -11,6 +12,35 @@ namespace DoeMapShare.Services;
 /// </summary>
 public static class DungeonLayoutExporter
 {
+    public static DungeonScanner.Dungeon? CreateTempDungeon(string realmName, string modeName, int seed)
+    {
+        if (!DungeonGameBridge.TryParseRealm(realmName, out var realm) ||
+            !DungeonGameBridge.TryParseGameMode(modeName, out var mode))
+            return null;
+
+        var scannerRealm = Enum.TryParse<DungeonScanner.ScannerRealm>(realm.ToString(), true, out var parsedSr)
+            && parsedSr != DungeonScanner.ScannerRealm.Undefined
+            ? parsedSr
+            : DungeonScanner.ScannerRealm.Custom;
+
+        var temp = new DungeonScanner.Dungeon(
+            scannerRealm,
+            false,
+            seed,
+            new Il2CppSystem.Collections.Generic.List<int>(),
+            "",
+            "",
+            mode,
+            Difficulty.Medium,
+            GameManager.HazardLevel.None);
+        temp.customRealm = realm;
+        temp.difficultyTier = TierOverride.Tier_Default;
+        return temp;
+    }
+
+    /// <summary>
+    /// Fast synchronous lookup if the dungeon is already generated on the Hub scanner.
+    /// </summary>
     public static MapLayout? TryExtractFromScanner(string realmName, string modeName, int seed)
     {
         try
@@ -23,40 +53,57 @@ public static class DungeonLayoutExporter
             if (dungeon == null && scanner.selectedDungeon != null && scanner.selectedDungeon.seed == seed)
                 dungeon = scanner.selectedDungeon;
 
-            if (dungeon == null
-                && DungeonGameBridge.TryParseRealm(realmName, out var realm)
-                && DungeonGameBridge.TryParseGameMode(modeName, out var mode))
-            {
-                // Build an off-table Dungeon object and let the game's native generator populate rooms & MapShellSlabs
-                var temp = new DungeonScanner.Dungeon
-                {
-                    customRealm = realm,
-                    isRandom = false,
-                    seed = seed,
-                    gameMode = mode,
-                    difficulty = Difficulty.Medium,
-                    hazardLevel = GameManager.HazardLevel.None,
-                    difficultyTier = TierOverride.Tier_Default
-                };
-                scanner.GenerateDungeonLayout(temp);
-                if (temp.rooms != null && temp.rooms.Count > 0)
-                    dungeon = temp;
-            }
-
-            if (dungeon == null) return null;
-
-            if (dungeon.rooms == null || dungeon.rooms.Count == 0)
-            {
-                try { scanner.GenerateDungeonLayout(dungeon); } catch { }
-            }
-
-            return Extract(dungeon);
+            if (dungeon != null && dungeon.rooms != null && dungeon.rooms.Count > 0)
+                return Extract(dungeon);
         }
         catch (Exception ex)
         {
             MelonLogger.Warning($"[DoeMapShare] TryExtractFromScanner failed for seed {seed}: {ex.Message}");
-            return null;
         }
+        return null;
+    }
+
+    /// <summary>
+    /// Runs DungeonScanner.GenerateDungeonLayout(temp) properly as a Unity coroutine via MelonCoroutines.
+    /// </summary>
+    public static IEnumerator GenerateLayoutCoroutine(string realmName, string modeName, int seed, Action<MapLayout?> onDone)
+    {
+        var existing = TryExtractFromScanner(realmName, modeName, seed);
+        if (existing != null)
+        {
+            onDone(existing);
+            yield break;
+        }
+
+        var scanner = DungeonScanner.Instance;
+        if (scanner == null)
+        {
+            onDone(null);
+            yield break;
+        }
+
+        var temp = CreateTempDungeon(realmName, modeName, seed);
+        if (temp == null)
+        {
+            onDone(null);
+            yield break;
+        }
+
+        // Start the native IL2CPP coroutine on the scanner MonoBehaviour and wait until rooms populate or timeout
+        scanner.StartCoroutine(scanner.GenerateDungeonLayout(temp));
+
+        float elapsed = 0f;
+        while ((temp.rooms == null || temp.rooms.Count == 0) && elapsed < 2.5f)
+        {
+            yield return null;
+            elapsed += Time.unscaledDeltaTime;
+        }
+
+        // Give 1 extra frame for XPBonus/GoldBonus/doors finalization
+        yield return null;
+
+        MapLayout? layout = (temp.rooms != null && temp.rooms.Count > 0) ? Extract(temp) : null;
+        onDone(layout);
     }
 
     public static MapLayout? Extract(DungeonScanner.Dungeon dungeon)

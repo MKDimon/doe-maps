@@ -23,6 +23,7 @@ public static class ModConfig
     public static string ExportedMapsPath => Path.Combine(DataDir, "ExportedMaps.json");
     public static string LastSharedCodePath => Path.Combine(DataDir, "LastSharedCode.txt");
     public static string LastSharedMapJsonPath => Path.Combine(DataDir, "LastSharedMap.json");
+    public static string BatchSeedsPath => Path.Combine(DataDir, "BatchSeeds.json");
     public static string RebuiltCatalogPath => Path.Combine(DataDir, "RebuiltCatalog.json");
 
     public static void Init()

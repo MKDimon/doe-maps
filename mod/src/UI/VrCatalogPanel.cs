@@ -50,6 +50,7 @@ public sealed class VrCatalogPanel
     private int _page;
     private int _selectedIndex;
     private string _actionMessage = "";
+    private string _pendingLayoutKey = "";
     private List<MapEntry> _filtered = new();
 
     public bool IsAlive => _panelRoot != null;
@@ -446,9 +447,27 @@ public sealed class VrCatalogPanel
         var sel = GetSelectedMap();
         if (sel != null && sel.Layout == null)
         {
-            // Generate 2D blueprint on-the-fly directly from (realm, gameMode, seed) without launching on table
+            // Fast sync check first, otherwise generate asynchronously via native coroutine
             sel.Layout = DungeonLayoutExporter.TryExtractFromScanner(sel.Realm, sel.GameMode, sel.Seed);
-            MapTags.EnsureAutoTags(sel);
+            if (sel.Layout != null)
+            {
+                MapTags.EnsureAutoTags(sel);
+            }
+            else if (_pendingLayoutKey != sel.UniqueKey)
+            {
+                _pendingLayoutKey = sel.UniqueKey;
+                var targetMap = sel;
+                MelonCoroutines.Start(DungeonLayoutExporter.GenerateLayoutCoroutine(
+                    targetMap.Realm, targetMap.GameMode, targetMap.Seed, layout =>
+                    {
+                        if (layout != null)
+                        {
+                            targetMap.Layout = layout;
+                            MapTags.EnsureAutoTags(targetMap);
+                            if (IsAlive) RefreshUI();
+                        }
+                    }));
+            }
         }
         if (_blueprintTex != null)
             VrBlueprintRenderer.Render(_blueprintTex, sel?.Layout);

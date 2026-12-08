@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Diagnostics;
 using System.Text.Json;
 using DoeMapShare.Models;
@@ -352,39 +353,92 @@ public static class DungeonGameBridge
         return all.Count;
     }
 
+    private static bool _isBatchRebuilding;
+
     /// <summary>
-    /// Batch-rebuilds 2D layouts for every map in the current catalog (catalog_cache.json or LocalMaps.json)
-    /// using the live game's DungeonScanner.GenerateDungeonLayout — ideal for updating maps.json after a game patch.
+    /// Batch-rebuilds 2D layouts for every map in BatchSeeds.json / catalog_cache.json / LocalMaps.json
+    /// asynchronously via MelonCoroutines so DungeonScanner.GenerateDungeonLayout (IEnumerator) runs natively.
     /// </summary>
-    public static (int total, int updated) RebuildCatalogLayouts()
+    public static void StartRebuildCatalogLayoutsCoroutine()
     {
-        string sourcePath = File.Exists(ModConfig.CachePath) ? ModConfig.CachePath : ModConfig.LocalMapsPath;
-        if (!File.Exists(sourcePath))
-            return (0, 0);
-
-        var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, WriteIndented = true };
-        var doc = JsonSerializer.Deserialize<MapCatalogDocument>(File.ReadAllText(sourcePath), opts);
-        if (doc?.Maps == null || doc.Maps.Count == 0)
-            return (0, 0);
-
-        int updated = 0;
-        foreach (var map in doc.Maps)
+        if (_isBatchRebuilding)
         {
-            var fresh = DungeonLayoutExporter.TryExtractFromScanner(map.Realm, map.GameMode, map.Seed);
-            if (fresh != null && fresh.Rooms.Count > 0)
-            {
-                map.Layout = fresh;
-                map.Rooms = fresh.Rooms.Count;
-                MapTags.EnsureAutoTags(map);
-                updated++;
-            }
+            MelonLogger.Warning("[DoeMapShare] [F11] Batch rebuild already in progress...");
+            return;
         }
+        MelonCoroutines.Start(RebuildCatalogLayoutsRoutine());
+    }
 
-        doc.UpdatedAt = DateTime.UtcNow.ToString("yyyy-MM-dd");
-        Directory.CreateDirectory(ModConfig.DataDir);
-        File.WriteAllText(ModConfig.RebuiltCatalogPath, JsonSerializer.Serialize(doc, opts));
-        MelonLogger.Msg($"[DoeMapShare] Rebuilt {updated}/{doc.Maps.Count} catalog layouts -> {ModConfig.RebuiltCatalogPath}");
-        return (doc.Maps.Count, updated);
+    private static IEnumerator RebuildCatalogLayoutsRoutine()
+    {
+        _isBatchRebuilding = true;
+        try
+        {
+            string sourcePath = File.Exists(ModConfig.BatchSeedsPath)
+                ? ModConfig.BatchSeedsPath
+                : (File.Exists(ModConfig.CachePath) ? ModConfig.CachePath : ModConfig.LocalMapsPath);
+            if (!File.Exists(sourcePath))
+            {
+                MelonLogger.Warning("[DoeMapShare] [F11] No source catalog file found.");
+                yield break;
+            }
+
+            var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, WriteIndented = true };
+            var doc = JsonSerializer.Deserialize<MapCatalogDocument>(File.ReadAllText(sourcePath), opts);
+            if (doc?.Maps == null || doc.Maps.Count == 0)
+            {
+                MelonLogger.Warning("[DoeMapShare] [F11] Source catalog is empty.");
+                yield break;
+            }
+
+            int total = doc.Maps.Count;
+            MelonLogger.Msg($"[DoeMapShare] [F11] Starting batch layout generation for {total} maps from {Path.GetFileName(sourcePath)}...");
+
+            var validMaps = new List<MapEntry>();
+            for (int i = 0; i < doc.Maps.Count; i++)
+            {
+                var map = doc.Maps[i];
+                MapLayout? fresh = null;
+                yield return MelonCoroutines.Start(
+                    DungeonLayoutExporter.GenerateLayoutCoroutine(map.Realm, map.GameMode, map.Seed, l => fresh = l));
+
+                if (fresh != null && fresh.Rooms.Count > 0)
+                {
+                    map.Layout = fresh;
+                    map.Rooms = fresh.Rooms.Count;
+
+                    if (string.IsNullOrWhiteSpace(map.Title) || map.Title.StartsWith("Seed #"))
+                    {
+                        try
+                        {
+                            if (TryParseRealm(map.Realm, out var r) && TryParseGameMode(map.GameMode, out var gm))
+                            {
+                                var prev = DungeonScanner.PreviewMission(r, gm, map.Seed, 0);
+                                if (prev != null && !string.IsNullOrWhiteSpace(prev.displayName))
+                                    map.Title = prev.displayName;
+                            }
+                        }
+                        catch { }
+                    }
+
+                    MapTags.EnsureAutoTags(map);
+                    validMaps.Add(map);
+                }
+
+                if ((i + 1) % 10 == 0 || i + 1 == total)
+                    MelonLogger.Msg($"[DoeMapShare] [F11] Progress: {i + 1}/{total} processed ({validMaps.Count} valid layouts)");
+            }
+
+            doc.Maps = validMaps;
+            doc.UpdatedAt = DateTime.UtcNow.ToString("yyyy-MM-dd");
+            Directory.CreateDirectory(ModConfig.DataDir);
+            File.WriteAllText(ModConfig.RebuiltCatalogPath, JsonSerializer.Serialize(doc, opts));
+            MelonLogger.Msg($"[DoeMapShare] [F11] DONE! Rebuilt {validMaps.Count}/{total} layouts -> {ModConfig.RebuiltCatalogPath}");
+        }
+        finally
+        {
+            _isBatchRebuilding = false;
+        }
     }
 
     private static Il2CppSystem.Collections.Generic.List<int> BuildNameIds(MapEntry map, Realm realm, GameMode gameMode)

@@ -93,8 +93,7 @@ public sealed class ModMain : MelonMod
         }
         else if (IsKeyPressedOnce(VkF11, ref _prevF11))
         {
-            var (total, updated) = DungeonGameBridge.RebuildCatalogLayouts();
-            MelonLogger.Msg($"[DoeMapShare] [F11] Batch rebuilt {updated}/{total} catalog layouts -> {ModConfig.RebuiltCatalogPath}");
+            DungeonGameBridge.StartRebuildCatalogLayoutsCoroutine();
         }
     }
 
