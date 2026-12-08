@@ -26,13 +26,17 @@ public static class MapTags
         "coop"
     };
 
-    public static List<string> ComputeAutoTags(MapLayout? layout, int? chests = null, int? chestsT3 = null)
+    public static List<string> ComputeAutoTags(MapLayout? layout, int? chests = null, int? chestsT3 = null, string? gameMode = null)
     {
         var tags = new List<string>();
         if (layout != null)
         {
             if (layout.HasBoss) tags.Add("boss");
-            if (layout.MainPathCount > 0 && layout.MainPathCount <= 5) tags.Add("fast");
+            bool isRaid = string.Equals(gameMode, "DungeonRaid", StringComparison.OrdinalIgnoreCase);
+            bool isFast = isRaid
+                ? (layout.MainPathCount > 0 && layout.MainPathCount <= 6)
+                : (layout.MainPathCount > 0 && layout.MainPathCount <= 4 && (layout.Rooms == null || layout.Rooms.Count <= 7));
+            if (isFast) tags.Add("fast");
             if (layout.SecretCount > 0) tags.Add("secret");
             if (layout.KeyCount > 0) tags.Add("keys");
             if (layout.XpBonus.HasValue && layout.XpBonus.Value >= 3000) tags.Add("high-xp");
@@ -45,7 +49,7 @@ public static class MapTags
 
     public static void EnsureAutoTags(MapEntry map)
     {
-        var auto = ComputeAutoTags(map.Layout, map.Chests, map.ChestsT3);
+        var auto = ComputeAutoTags(map.Layout, map.Chests, map.ChestsT3, map.GameMode);
         if (auto.Count == 0 && (map.Tags == null || map.Tags.Count == 0)) return;
 
         var merged = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
